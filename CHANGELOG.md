@@ -25,8 +25,10 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   sign** (`data-fancy-sign-action="adopt-and-complete"`) adopts the mark and
   completes that field in one press; `cancel-adopt` closes it and completes
   nothing. The completed field shows the mark or the date in place. The pad
-  and the checklist share one mark and one completion state. Still only the
-  signer's presses complete anything.
+  and the checklist share one mark and one completion state, and the
+  checklist entry offers the same action: in data mode its **Sign here** no
+  longer waits behind "Adopt a signature first", it opens the same pad. Still
+  only the signer's presses complete anything.
   State gains `adoptingField` (optional, `null` in `initialCeremonyState()`);
   a restored value naming a field that is not one of this signer's open
   signature or initials fields opens nothing. Activity: `adopt-open`,

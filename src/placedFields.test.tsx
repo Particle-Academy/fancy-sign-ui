@@ -192,6 +192,28 @@ describe("data mode: completing a field where it sits on the document", () => {
     expect(dialog()).toBeNull();
   });
 
+  it("offers the same action from the checklist: the signature entry opens the pad, never 'Adopt a signature first'", async () => {
+    let last: SignerCeremonyState | null = null;
+    await opened({}, (s) => (last = s));
+    const entry = document.querySelector<HTMLElement>('[data-fancy-sign-checklist="sig"]')!;
+    expect(entry.textContent).not.toContain("Adopt a signature first");
+    expect(entry.querySelector("[data-fancy-sign-field-blocked]")).toBeNull();
+    const action = entry.querySelector<HTMLButtonElement>('[data-fancy-sign-action="complete-field"]')!;
+    expect(action.disabled).toBe(false);
+
+    act(() => action.click());
+    expect(dialog()!.getAttribute("data-fancy-sign-adopt-field")).toBe("sig");
+    expect(last!.completedFields).toEqual([]);
+
+    const panel = dialog()!;
+    act(() => panel.querySelector<HTMLButtonElement>('[data-fancy-sign-action="mark-mode-typed"]')!.click());
+    fireEvent.change(panel.querySelector<HTMLInputElement>("[data-fancy-sign-pad-typed]")!, { target: { value: "Alice" } });
+    act(() => panel.querySelector<HTMLButtonElement>('[data-fancy-sign-action="adopt-and-complete"]')!.click());
+    expect(last!.completedFields).toEqual(["sig"]);
+    // The same field on the page shows it too: one state.
+    expect(placed("sig")!.querySelector("[data-fancy-sign-placed]")!.getAttribute("data-fancy-sign-field-completed")).toBe("true");
+  });
+
   it("starts with no dialog open", () => {
     expect(initialCeremonyState().adoptingField).toBeNull();
   });

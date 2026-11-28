@@ -731,15 +731,16 @@ export function SignerCeremony({
 
   // --- data mode: the context the host's template places controls with ------
 
-  const fieldView = (f: Field, slot?: string) => (
+  // Data mode's checklist entry: the same action as the field on the document
+  // (a signature or initials field with no mark adopted opens the pad), so the
+  // two never disagree about what the signer can do.
+  const fieldView = (f: Field) => (
     <SignFieldView
       field={f}
       completed={state.completedFields.includes(f.id) || f.completed}
       mark={state.mark}
       disabled={isBusy || state.declining}
-      blockedReason={f.kind !== "date_signed" && !isMarkComplete(state.mark) ? "Adopt a signature first." : null}
-      onComplete={completeField}
-      className={slot}
+      onComplete={activatePlaced}
     />
   );
   const dataFields: DataField[] = (view?.fields ?? []).map((f) => ({
