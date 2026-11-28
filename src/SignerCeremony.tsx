@@ -7,6 +7,7 @@ import {
   Card,
   Checkbox,
   Heading,
+  Modal,
   OtpInput,
   PdfViewer,
   Text,
@@ -16,7 +17,7 @@ import {
 import { activityEvent, isoDateTime, useSurfaceState } from "./activity";
 import { toStateError, type SignClient } from "./client";
 import { DataCanonicalError, parseCanonicalData } from "./data";
-import { SignFieldView } from "./fields";
+import { PlacedSignField, SignFieldView, fieldKindLabel } from "./fields";
 import { MARK_LIMITS, isMarkComplete } from "./mark";
 import { SignaturePad } from "./SignaturePad";
 import type { Field, Mark, SignActivityEvent, SignStateError, SignerView } from "./types";
@@ -112,6 +113,12 @@ export interface SignerCeremonyState {
   dataCheck?: "pending" | "verified" | "refused" | null;
   /** Data mode: the pages the host's template last reported (a claim posted as `document.rendered`). */
   reportedPages?: number | null;
+  /**
+   * Data mode: the field whose signature pad is open, from the signer pressing
+   * that field where it sits on the document with no mark adopted yet. Null
+   * when no pad is open. Opening it completes nothing.
+   */
+  adoptingField?: string | null;
 }
 
 export function initialCeremonyState(): SignerCeremonyState {
@@ -136,6 +143,7 @@ export function initialCeremonyState(): SignerCeremonyState {
     errorPanel: null,
     dataCheck: null,
     reportedPages: null,
+    adoptingField: null,
   };
 }
 
@@ -425,6 +433,38 @@ export function SignerCeremony({
       c.completedFields.includes(fieldId) ? c : { ...c, completedFields: [...c.completedFields, fieldId] },
     );
     emit("field-completed", fieldId);
+  };
+
+  // Data mode, a field pressed where it sits on the document: a date, or a mark
+  // already adopted, completes it; otherwise the pad opens for that field.
+  const activatePlaced = (fieldId: string) => {
+    const f = latest.current.view?.fields.find((x) => x.id === fieldId);
+    if (!f) return;
+    if (f.kind === "date_signed" || isMarkComplete(latest.current.mark)) {
+      completeField(fieldId);
+      return;
+    }
+    update((c) => ({ ...c, adoptingField: fieldId }));
+    emit("adopt-open", fieldId);
+  };
+
+  // The signer adopted the mark in that pad: one press adopts it and completes the field.
+  const adoptAndComplete = () => {
+    const current = latest.current;
+    const fieldId = current.adoptingField;
+    if (!fieldId || !isMarkComplete(current.mark)) return;
+    update((c) => ({
+      ...c,
+      adoptingField: null,
+      completedFields: c.completedFields.includes(fieldId) ? c.completedFields : [...c.completedFields, fieldId],
+    }));
+    emit("field-completed", fieldId);
+  };
+
+  const cancelAdopt = () => {
+    const fieldId = latest.current.adoptingField;
+    update((c) => ({ ...c, adoptingField: null }));
+    emit("adopt-cancel", fieldId ?? undefined);
   };
 
   const requestAcceptCode = async () => {
@@ -722,14 +762,24 @@ export function SignerCeremony({
   };
   const fieldsKey = JSON.stringify(dataFields);
   const renderKey = `${fieldsKey}|${JSON.stringify(state.mark)}|${isBusy}|${state.declining}`;
-  const fieldViewRef = useRef(fieldView);
-  fieldViewRef.current = fieldView;
+  // The control the host places ON its document: compact, completed in place.
+  const placedView = (f: Field) => (
+    <PlacedSignField
+      field={f}
+      completed={state.completedFields.includes(f.id) || f.completed}
+      mark={state.mark}
+      disabled={isBusy || state.declining}
+      onActivate={activatePlaced}
+    />
+  );
+  const placedViewRef = useRef(placedView);
+  placedViewRef.current = placedView;
   const ctx: DataRenderContext = useMemo(
     () => ({
       fields: JSON.parse(fieldsKey) as DataField[],
       renderField: (id: string) => {
         const f = view?.fields.find((x) => x.id === id);
-        return f ? <span data-fancy-sign-field-slot={id}>{fieldViewRef.current(f, "fancy-sign-field--placed")}</span> : null;
+        return f ? <span data-fancy-sign-field-slot={id}>{placedViewRef.current(f)}</span> : null;
       },
       onLocate,
       now: view?.envelope.sent_at ?? null,
@@ -739,6 +789,19 @@ export function SignerCeremony({
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [renderKey, view, onLocate, reportLayout],
   );
+
+  // The open pad's field: only in review, only for one of this signer's
+  // uncompleted signature or initials fields (a restored state naming anything
+  // else opens nothing).
+  const adoptField =
+    state.step === "review" && state.adoptingField
+      ? (view?.fields.find(
+          (f) =>
+            f.id === state.adoptingField &&
+            f.kind !== "date_signed" &&
+            !(state.completedFields.includes(f.id) || f.completed),
+        ) ?? null)
+      : null;
 
   // Is the panel that caused the error on screen? If not (a host restored a
   // state, or the panel closed), the error falls back to the top banner rather
@@ -1169,6 +1232,46 @@ export function SignerCeremony({
             {signerMessage({ code: "not_your_turn", message: "" })}
           </Callout>
         </div>
+      ) : null}
+
+      {adoptField && view ? (
+        // Portalled, so it sits above the host's document whatever transforms that page carries.
+        <Modal open onClose={cancelAdopt} size="md">
+          <Modal.Header>{adoptField.label ?? fieldKindLabel(adoptField.kind)}</Modal.Header>
+          <Modal.Body>
+            <div data-fancy-sign-panel="adopt" data-fancy-sign-adopt-field={adoptField.id} className="fancy-sign fancy-sign-ceremony__adopt">
+              <Text size="sm">
+                {adoptField.kind === "initials" ? "Draw or type your initials." : "Draw or type your signature."} It is used for
+                every field you complete on this document.
+              </Text>
+              <SignaturePad
+                value={state.mark}
+                disabled={isBusy}
+                surfaceId={`${surfaceId}-adopt-pad`}
+                onActivity={onActivity}
+                maxTypedLength={MARK_LIMITS.typedLength}
+                onChange={(mark) => update((c) => ({ ...c, mark }))}
+              />
+              <Text size="sm" color="muted" data-fancy-sign-adoption-text="">
+                {view.adoption_text}
+              </Text>
+              <div className="fancy-sign-ceremony__actions">
+                <Button
+                  type="button"
+                  color="blue"
+                  disabled={isBusy || !isMarkComplete(state.mark)}
+                  data-fancy-sign-action="adopt-and-complete"
+                  onClick={adoptAndComplete}
+                >
+                  {adoptField.kind === "initials" ? "Adopt and initial" : "Adopt and sign"}
+                </Button>
+                <Button type="button" variant="ghost" data-fancy-sign-action="cancel-adopt" onClick={cancelAdopt}>
+                  Cancel
+                </Button>
+              </div>
+            </div>
+          </Modal.Body>
+        </Modal>
       ) : null}
 
       {state.step === "declined" ? (

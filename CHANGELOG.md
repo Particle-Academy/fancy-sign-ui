@@ -11,6 +11,38 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Added
+
+- **Data mode: fields are completed where they sit on the document.**
+  `ctx.renderField(id)` now returns `PlacedSignField`, a compact control that
+  fills the box the host's layout gives it (for example last-word-ui's
+  `DocViewer` `renderField`, which draws fine-print's field boxes) instead of
+  the checklist card. Pressed, a date field is dated, and a signature or
+  initials field is signed with the adopted mark. With no mark adopted yet,
+  the field no longer says "Adopt a signature first": it opens the signature
+  pad from that spot, in a dialog (`data-fancy-sign-panel="adopt"`,
+  `data-fancy-sign-adopt-field`) with the adoption text, and **Adopt and
+  sign** (`data-fancy-sign-action="adopt-and-complete"`) adopts the mark and
+  completes that field in one press; `cancel-adopt` closes it and completes
+  nothing. The completed field shows the mark or the date in place. The pad
+  and the checklist share one mark and one completion state. Still only the
+  signer's presses complete anything.
+  State gains `adoptingField` (optional, `null` in `initialCeremonyState()`);
+  a restored value naming a field that is not one of this signer's open
+  signature or initials fields opens nothing. Activity: `adopt-open`,
+  `adopt-cancel`. Handles on the placed control: `data-fancy-sign-placed`,
+  `data-fancy-sign-field`, `-field-kind`, `-field-completed`,
+  `-field-required`, and its button keeps `data-fancy-sign-action="complete-field"`.
+  **Nothing to do** unless you style the old placed card: a host that called
+  `ctx.renderField` gets the compact control, styled by `styles.css`.
+- **`CompletionCertificate` shows the data-mode (v2) completion.** `completion`
+  accepts `DataCompletion`: the record rows name the signed data (`data_sha256`,
+  `data_bytes`, `canonical`, `profile`, `fields_sha256`) and never a PDF hash,
+  and each signer's row names their sealed signature record
+  (`data-fancy-sign-cert-signature`). The root carries
+  `data-fancy-sign-cert-mode="pdf" | "data"`. An absent value reads "none". The
+  v1 PDF record renders as before.
+
 ## [0.6.0] - 2026-11-19
 
 **Nothing changes unless an envelope is in data mode** (fancy-sign 0.7,

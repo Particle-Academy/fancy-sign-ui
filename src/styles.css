@@ -75,6 +75,58 @@
   grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
 }
 
+/* Data mode: a field placed ON the host's document fills the box the host's
+   layout gave it (e.g. last-word-ui's field box) and sits on its line. */
+:where([data-fancy-sign-field-slot]) {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+:where(.fancy-sign-placed) {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 1.75rem;
+  padding: 0.125rem 0.25rem;
+  border-radius: 0.25rem;
+}
+
+:where(.fancy-sign-placed--open) {
+  align-items: center;
+  outline: 1.5px dashed color-mix(in oklab, currentColor 45%, transparent);
+  outline-offset: -1.5px;
+  background: color-mix(in oklab, var(--fancy-accent, #2563eb) 10%, transparent);
+}
+
+:where(.fancy-sign-placed__value) {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  height: 100%;
+}
+
+:where(.fancy-sign-placed .fancy-sign-mark--drawn) {
+  height: 100%;
+  max-width: 100%;
+}
+
+:where(.fancy-sign-placed .fancy-sign-mark--typed) {
+  font-size: 1.25em;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+:where(.fancy-sign-ceremony__adopt) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
 /* Data mode: a checklist entry is the field plus its Show button. */
 :where(.fancy-sign-ceremony__checklist-item) {
   display: flex;

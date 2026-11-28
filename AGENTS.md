@@ -67,6 +67,16 @@ published. Find it then with `search-components`.
   Activity: `data-verified`, `rendered`, `locate`. `./data` (no React):
   `canonicalData`, `dataSha256`, `parseCanonicalData`. Sender client:
   `inviteSigner`, `getSignatures`, `attachFinal`.
+- **Fields on the document (data mode):** what `ctx.renderField(id)` returns is
+  a compact control (`[data-fancy-sign-placed]`) that fills its box. Put it where
+  the field prints. With a last-word Doc, draw the document with last-word-ui's
+  `DocViewer` and pass `renderField={(f) => ctx.renderField(f.id)}`; the Doc
+  carries fine-print's `signatureField` / `initialsField` / `dateSignedField`
+  nodes with the envelope's field ids. Pressed with no mark adopted, the field
+  opens the signature pad (`[data-fancy-sign-panel="adopt"]`) and the signer
+  adopts and signs there. State key `adoptingField`.
+- **Certificate:** `<CompletionCertificate completion>` takes a v1 PDF
+  `Completion` or a v2 `DataCompletion`; `data-fancy-sign-cert-mode` says which.
 - **Organisation:** `<OrgSigningSettings value onChange canEdit onSave />` is
   the admin's per-page switch (`client.updateOrgSettings({ per_page })`; the
   backend answers `forbidden` to a non-admin). Pass the saved value to

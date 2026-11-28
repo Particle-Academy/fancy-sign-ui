@@ -35,12 +35,13 @@ export {
   InitialsField,
   DateSignedField,
   SignFieldView,
+  PlacedSignField,
   SignFieldPalette,
   MarkPreview,
   emptyFieldDraft,
   fieldDraftProblem,
 } from "./fields";
-export type { SignFieldProps, SignFieldPaletteProps, PaletteSigner } from "./fields";
+export type { SignFieldProps, SignFieldPaletteProps, PaletteSigner, PlacedSignFieldProps } from "./fields";
 
 export { SignerCeremony, initialCeremonyState, signBlockers, signerMessage } from "./SignerCeremony";
 export type {

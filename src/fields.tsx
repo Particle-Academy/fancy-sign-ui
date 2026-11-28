@@ -168,6 +168,72 @@ export function DateSignedField(props: SignFieldProps) {
   return <SignFieldBox {...props} kind="date_signed" />;
 }
 
+export interface PlacedSignFieldProps {
+  field: Field;
+  completed: boolean;
+  /** The adopted mark, drawn in the field once it is complete. */
+  mark?: Mark | null;
+  /** Text shown in a completed date field. Default: today's date, `YYYY-MM-DD`. */
+  dateText?: string;
+  disabled?: boolean;
+  /** The signer pressed the field. The ceremony decides: complete it, or open the pad first. */
+  onActivate: (fieldId: string) => void;
+  className?: string;
+}
+
+/**
+ * A field as it sits ON the document (data mode, `ctx.renderField`): compact,
+ * filling the box the host's layout gave it. Not completed, it is the button
+ * the signer presses there; completed, it shows the mark or the date in place.
+ * It never completes itself: `onActivate` is the signer's press.
+ */
+export function PlacedSignField({ field, completed, mark, dateText, disabled, onActivate, className }: PlacedSignFieldProps) {
+  const kind = field.kind;
+  const label = field.label ?? KIND_LABEL[kind];
+  return (
+    <span
+      data-fancy-sign-placed=""
+      data-fancy-sign-field={field.id}
+      data-fancy-sign-field-kind={kind}
+      data-fancy-sign-field-completed={String(completed)}
+      data-fancy-sign-field-required={String(field.required)}
+      className={cn("fancy-sign-placed", completed ? "fancy-sign-placed--done" : "fancy-sign-placed--open", className)}
+    >
+      {completed ? (
+        <span className="fancy-sign-placed__value" data-fancy-sign-field-value={field.id}>
+          {kind === "date_signed" ? (
+            <span className="fancy-sign-placed__date">{dateText ?? new Date().toISOString().slice(0, 10)}</span>
+          ) : mark ? (
+            <MarkPreview mark={mark} />
+          ) : (
+            <Badge color="green" variant="soft">
+              Completed
+            </Badge>
+          )}
+        </span>
+      ) : (
+        <Button
+          type="button"
+          size="xs"
+          color="blue"
+          disabled={disabled}
+          aria-label={`${KIND_ACTION[kind]}: ${label}${field.required ? " (required)" : ""}`}
+          data-fancy-sign-action="complete-field"
+          data-fancy-sign-field-id={field.id}
+          onClick={() => onActivate(field.id)}
+        >
+          {KIND_ACTION[kind]}
+        </Button>
+      )}
+    </span>
+  );
+}
+
+/** A field kind's display name ("Signature", "Initials", "Date signed"). */
+export function fieldKindLabel(kind: FieldKind): string {
+  return KIND_LABEL[kind];
+}
+
 /** Render the right field component for `field.kind`. */
 export function SignFieldView(props: SignFieldProps) {
   return <SignFieldBox {...props} kind={props.field.kind} />;
