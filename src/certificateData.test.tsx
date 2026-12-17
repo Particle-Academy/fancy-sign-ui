@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { cleanup, render } from "@testing-library/react";
+import { cleanup, render } from "./test-dom";
 import { CompletionCertificate } from "./CompletionCertificate";
 import type { Completion, DataCompletion } from "./types";
 

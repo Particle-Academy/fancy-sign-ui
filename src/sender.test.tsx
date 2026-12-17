@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { act, cleanup, fireEvent, render, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, waitFor } from "./test-dom";
 import { SignError, type SignClient } from "./client";
 import { EnvelopeTimeline, CLIENT_EVENT_LABEL } from "./EnvelopeTimeline";
 import { SignatureVerifier, VERIFY_REASON_TEXT, initialVerifierState, type SignatureVerifierState } from "./SignatureVerifier";

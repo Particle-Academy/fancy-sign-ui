@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { act, cleanup, render, waitFor } from "@testing-library/react";
+import { act, cleanup, render, waitFor } from "./test-dom";
 import { SignError, createSignClient, isSignErrorCode, type SignClient } from "./client";
 import {
   SignerCeremony,

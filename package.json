@@ -102,8 +102,6 @@
     "@particle-academy/fancy-template": "^0.5.0",
     "@particle-academy/fancy-template-ui": "^0.1.0",
     "@particle-academy/react-fancy": "^6.29.0",
-    "@testing-library/dom": "^10.4.0",
-    "@testing-library/react": "^16.3.0",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
     "eslint": "^10.8.0",
