@@ -30,8 +30,7 @@ npm install react react-dom @particle-academy/react-fancy tailwindcss
 ## Find it on the Fancy MCP server
 
 The catalog server is `https://ui.particle.academy/mcp` (streamable HTTP, no API
-key; MCP id `fancy-ui`). fancy-sign-ui is not yet listed there; it appears once
-published. Find it then with `search-components`.
+key; MCP id `fancy-ui`). fancy-sign-ui is listed there. Find it then with `search-components`.
 
 ## API essentials
 
