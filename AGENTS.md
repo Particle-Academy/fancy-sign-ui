@@ -12,7 +12,7 @@ npm install react react-dom @particle-academy/react-fancy tailwindcss
 ```
 
 - **Everything is a peer:** `react ^19`, `react-dom ^19`,
-  `@particle-academy/react-fancy >=4.17.1`, `tailwindcss ^4`.
+  `@particle-academy/react-fancy >=6.33.0 <7.0.0`, `tailwindcss ^4`.
 - Import the stylesheet once, and point Tailwind at react-fancy's dist:
 
   ```ts

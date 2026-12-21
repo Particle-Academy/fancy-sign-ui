@@ -142,7 +142,7 @@ export function SignatureVerifier({
 
       <Button
         type="button"
-        color="blue"
+        color="info"
         loading={busy}
         disabled={!ready}
         data-fancy-sign-action="verify"
@@ -153,19 +153,19 @@ export function SignatureVerifier({
 
       {state.error ? (
         <div data-fancy-sign-error={state.error.code} className="fancy-sign__error">
-          <Callout color="red">{state.error.message}</Callout>
+          <Callout color="danger">{state.error.message}</Callout>
         </div>
       ) : null}
 
       {result ? (
         <div data-fancy-sign-verify-ok={String(result.ok)} className="fancy-sign-verifier__result">
           {result.ok ? (
-            <Callout color="green">
+            <Callout color="success">
               Verified. The seal is valid for this record, and the PDF is the final document it describes.
             </Callout>
           ) : (
             <div data-fancy-sign-verify-reason={result.reason ?? "unknown"}>
-              <Callout color="red">
+              <Callout color="danger">
                 Not verified. {result.reason ? VERIFY_REASON_TEXT[result.reason] ?? result.reason : "No reason was given."}
               </Callout>
             </div>
@@ -179,7 +179,7 @@ export function SignatureVerifier({
                   <Text as="span" size="sm">
                     {CHECK_LABEL[key]}
                   </Text>{" "}
-                  <Badge size="sm" variant="soft" color={v === true ? "green" : v === false ? "red" : "zinc"}>
+                  <Badge size="sm" variant="soft" color={v === true ? "success" : v === false ? "danger" : "zinc"}>
                     {v === true ? "Pass" : v === false ? "Fail" : "Not checked"}
                   </Badge>
                 </li>

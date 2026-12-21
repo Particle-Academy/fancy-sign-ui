@@ -250,7 +250,7 @@ export function SignaturePad({
 
       {limitHit ? (
         <div data-fancy-sign-pad-limit={limitHit}>
-          <Callout color="amber">
+          <Callout color="warning">
             {limitHit === "strokes"
               ? `That is the most strokes a signature can have (${maxStrokes}). Clear or undo to keep drawing.`
               : `That is the most detail a signature can have (${maxPoints} points). Clear or undo to keep drawing.`}

@@ -833,7 +833,7 @@ export function SignerCeremony({
         data-fancy-sign-error-panel={panel ?? undefined}
         className="fancy-sign__error"
       >
-        <Callout color={state.error.code === "otp_invalid" ? "amber" : "red"}>{signerMessage(state.error)}</Callout>
+        <Callout color={state.error.code === "otp_invalid" ? "warning" : "danger"}>{signerMessage(state.error)}</Callout>
       </div>
     ) : null;
   const panelError = (panel: CeremonyErrorPanel) => (errorPanel === panel ? errorView(panel) : null);
@@ -884,7 +884,7 @@ export function SignerCeremony({
           <Button
             type="button"
             variant={state.viewCodeSent ? "ghost" : "default"}
-            color={state.viewCodeSent ? undefined : "blue"}
+            color={state.viewCodeSent ? undefined : "info"}
             loading={isBusy && !state.viewCodeSent}
             disabled={isBusy}
             data-fancy-sign-action="request-view-code"
@@ -906,7 +906,7 @@ export function SignerCeremony({
               {panelError("code")}
               <Button
                 type="button"
-                color="blue"
+                color="info"
                 loading={isBusy}
                 disabled={isBusy || !SIX_DIGITS.test(state.viewCode)}
                 data-fancy-sign-action="verify-view-code"
@@ -939,7 +939,7 @@ export function SignerCeremony({
           {panelError("consent")}
           <Button
             type="button"
-            color="blue"
+            color="info"
             loading={isBusy}
             disabled={isBusy || !state.consentChecked}
             data-fancy-sign-action="accept-consent"
@@ -956,7 +956,7 @@ export function SignerCeremony({
             {dataMode ? (
               !renderData ? (
                 <div data-fancy-sign-document="no-renderer">
-                  <Callout color="red">
+                  <Callout color="danger">
                     This document cannot be shown here: the page has no template for it. Do not sign; contact the sender.
                   </Callout>
                 </div>
@@ -1092,7 +1092,7 @@ export function SignerCeremony({
             <div className="fancy-sign-ceremony__actions">
               <Button
                 type="button"
-                color="blue"
+                color="info"
                 loading={isBusy && !state.declining}
                 disabled={blockers.length > 0 || state.declining}
                 data-fancy-sign-action="sign"
@@ -1132,7 +1132,7 @@ export function SignerCeremony({
 
             {(state.changesSent ?? 0) > 0 && !state.requestingChanges ? (
               <div data-fancy-sign-changes-sent={String(state.changesSent)}>
-                <Callout color="blue">
+                <Callout color="info">
                   Your request was sent to the sender. You can still sign this version or decline it.
                 </Callout>
               </div>
@@ -1155,7 +1155,7 @@ export function SignerCeremony({
                 <div className="fancy-sign-ceremony__actions">
                   <Button
                     type="button"
-                    color="blue"
+                    color="info"
                     loading={isBusy}
                     disabled={isBusy || (state.changesText ?? "").trim().length === 0}
                     data-fancy-sign-action="confirm-request-changes"
@@ -1193,7 +1193,7 @@ export function SignerCeremony({
                 <div className="fancy-sign-ceremony__actions">
                   <Button
                     type="button"
-                    color="red"
+                    color="danger"
                     loading={isBusy}
                     disabled={isBusy || state.declineReason.trim().length === 0}
                     data-fancy-sign-action="confirm-decline"
@@ -1219,7 +1219,7 @@ export function SignerCeremony({
 
       {state.step === "signed" ? (
         <div data-fancy-sign-panel="signed">
-          <Callout color="green">
+          <Callout color="success">
             You have signed{view ? ` "${view.envelope.title}"` : ""}
             {view?.signer.signed_at ? ` on ${isoDateTime(view.signer.signed_at)}` : ""}. You will receive the
             completed document by email when every signer has finished.
@@ -1229,7 +1229,7 @@ export function SignerCeremony({
 
       {state.step === "waiting" ? (
         <div data-fancy-sign-panel="waiting">
-          <Callout color="blue">
+          <Callout color="info">
             {signerMessage({ code: "not_your_turn", message: "" })}
           </Callout>
         </div>
@@ -1259,7 +1259,7 @@ export function SignerCeremony({
               <div className="fancy-sign-ceremony__actions">
                 <Button
                   type="button"
-                  color="blue"
+                  color="info"
                   disabled={isBusy || !isMarkComplete(state.mark)}
                   data-fancy-sign-action="adopt-and-complete"
                   onClick={adoptAndComplete}

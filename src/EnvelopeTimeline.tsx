@@ -38,17 +38,17 @@ const EVENT_TITLE: Record<string, string> = {
   "document.finalized": "Final document registered",
 };
 
-const EVENT_COLOR: Record<string, "green" | "red" | "amber" | "blue" | "zinc"> = {
-  "signer.signed": "green",
-  "envelope.completed": "green",
-  "signer.declined": "red",
-  "signer.requested_changes": "amber",
-  "envelope.voided": "red",
-  "otp.locked": "red",
-  "otp.failed": "amber",
-  "envelope.expired": "amber",
-  "envelope.sent": "blue",
-  "document.opened": "blue",
+const EVENT_COLOR: Record<string, "success" | "danger" | "warning" | "info" | "zinc"> = {
+  "signer.signed": "success",
+  "envelope.completed": "success",
+  "signer.declined": "danger",
+  "signer.requested_changes": "warning",
+  "envelope.voided": "danger",
+  "otp.locked": "danger",
+  "otp.failed": "warning",
+  "envelope.expired": "warning",
+  "envelope.sent": "info",
+  "document.opened": "info",
 };
 
 /** A human title for an event type. Unknown types show as themselves. */
@@ -141,7 +141,7 @@ export function EnvelopeTimeline({
                       {eventTitle(event.type)}
                     </Text>
                     {client ? (
-                      <Badge size="sm" variant="outline" color="amber" data-fancy-sign-event-claim="">
+                      <Badge size="sm" variant="outline" color="warning" data-fancy-sign-event-claim="">
                         {CLIENT_EVENT_LABEL}
                       </Badge>
                     ) : null}

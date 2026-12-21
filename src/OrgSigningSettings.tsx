@@ -95,7 +95,7 @@ export function OrgSigningSettings({
         </Heading>
         {state.error ? (
           <div data-fancy-sign-error={state.error.code} className="fancy-sign__error">
-            <Callout color="red">{state.error.message}</Callout>
+            <Callout color="danger">{state.error.message}</Callout>
           </div>
         ) : null}
         <div data-fancy-sign-org-setting="per_page">
@@ -113,7 +113,7 @@ export function OrgSigningSettings({
         </div>
         {canEdit ? (
           <Button
-            color="blue"
+            color="info"
             disabled={!dirty || busy}
             data-fancy-sign-action="save-org-settings"
             onClick={() => void save()}

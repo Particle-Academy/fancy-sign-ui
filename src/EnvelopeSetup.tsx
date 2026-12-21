@@ -218,7 +218,7 @@ export function EnvelopeSetup({
     >
       {state.error ? (
         <div data-fancy-sign-error={state.error.code} className="fancy-sign__error">
-          <Callout color="red">{state.error.message}</Callout>
+          <Callout color="danger">{state.error.message}</Callout>
         </div>
       ) : null}
 
@@ -372,7 +372,7 @@ export function EnvelopeSetup({
           ) : null}
           <Button
             type="button"
-            color="blue"
+            color="info"
             icon="send"
             loading={busy && state.pending === null}
             disabled={busy || problems.length > 0 || state.pending !== null}
@@ -387,7 +387,7 @@ export function EnvelopeSetup({
       {envelopeStatus === "sent" && onVoid ? (
         <Button
           type="button"
-          color="red"
+          color="danger"
           variant="ghost"
           disabled={busy || state.pending !== null}
           data-fancy-sign-action="void"
@@ -399,12 +399,12 @@ export function EnvelopeSetup({
 
       {state.pending === "send" ? (
         <div role="alertdialog" aria-label="Confirm sending" data-fancy-sign-confirm="send" className="fancy-sign__confirm">
-          <Callout color="amber">
+          <Callout color="warning">
             Send &quot;{state.title}&quot; to {signerCount} {signerCount === 1 ? "signer" : "signers"}? Each one gets an
             email with a signing link, and the envelope can no longer be edited.
           </Callout>
           <div className="fancy-sign-setup__actions">
-            <Button type="button" color="blue" loading={busy} disabled={busy} data-fancy-sign-action="confirm-send" onClick={() => confirm("send")}>
+            <Button type="button" color="info" loading={busy} disabled={busy} data-fancy-sign-action="confirm-send" onClick={() => confirm("send")}>
               Send now
             </Button>
             <Button type="button" variant="ghost" disabled={busy} data-fancy-sign-action="cancel-send" onClick={() => cancel("send")}>
@@ -416,7 +416,7 @@ export function EnvelopeSetup({
 
       {state.pending === "void" ? (
         <div role="alertdialog" aria-label="Confirm voiding" data-fancy-sign-confirm="void" className="fancy-sign__confirm">
-          <Callout color="red">
+          <Callout color="danger">
             Voiding stops this envelope for every signer and cannot be undone. Signers who already signed are told.
           </Callout>
           <Textarea
@@ -431,7 +431,7 @@ export function EnvelopeSetup({
           <div className="fancy-sign-setup__actions">
             <Button
               type="button"
-              color="red"
+              color="danger"
               loading={busy}
               disabled={busy || state.voidReason.trim().length === 0}
               data-fancy-sign-action="confirm-void"

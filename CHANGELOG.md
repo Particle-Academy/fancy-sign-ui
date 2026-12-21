@@ -11,8 +11,14 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-21
+
 ### Changed
 
+- **BREAKING: needs `@particle-academy/react-fancy` 6.33.0 or newer** (peer range `>=6.33.0 <7.0.0`, was `>=4.17.1 <7.0`), the release that added the intent colours used below. **To do:** `npm install @particle-academy/react-fancy@^6.33.0` before or with this upgrade. No prop changed.
+- **Every colour follows the theme.** The surfaces passed fixed hues to react-fancy, which a theme cannot restyle. They now pass intents: signed, completed and passed checks are `success`; errors, declined, voided and failed checks are `danger`; required fields, a wrong code, requested changes and expiry are `warning`; primary actions and neutral notices are `info`.
+
+  **What looks different by default:** everything that was green is now emerald: the signed and completed marks on fields and in the timeline, the "You have signed" message, and the verifier's result and "Pass" badges. Everything else paints the same hue as before until a theme sets `--fancy-p-*`.
 - Use Vitest, jsdom and a local React createRoot/act test harness; remove testing-library development dependencies without changing assertions or test counts.
 
 ### Security

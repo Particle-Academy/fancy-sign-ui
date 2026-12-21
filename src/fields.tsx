@@ -97,7 +97,7 @@ function SignFieldBox({
           {field.label ?? KIND_LABEL[kind]}
         </Text>
         {field.required ? (
-          <Badge size="sm" variant="soft" color="amber">
+          <Badge size="sm" variant="soft" color="warning">
             Required
           </Badge>
         ) : (
@@ -119,7 +119,7 @@ function SignFieldBox({
           ) : mark ? (
             <MarkPreview mark={mark} />
           ) : (
-            <Badge color="green" variant="soft">
+            <Badge color="success" variant="soft">
               Completed
             </Badge>
           )}
@@ -129,7 +129,7 @@ function SignFieldBox({
           <Button
             type="button"
             size="sm"
-            color="blue"
+            color="info"
             disabled={disabled || Boolean(blockedReason)}
             title={blockedReason ?? undefined}
             data-fancy-sign-action="complete-field"
@@ -206,7 +206,7 @@ export function PlacedSignField({ field, completed, mark, dateText, disabled, on
           ) : mark ? (
             <MarkPreview mark={mark} />
           ) : (
-            <Badge color="green" variant="soft">
+            <Badge color="success" variant="soft">
               Completed
             </Badge>
           )}
@@ -215,7 +215,7 @@ export function PlacedSignField({ field, completed, mark, dateText, disabled, on
         <Button
           type="button"
           size="xs"
-          color="blue"
+          color="info"
           disabled={disabled}
           aria-label={`${KIND_ACTION[kind]}: ${label}${field.required ? " (required)" : ""}`}
           data-fancy-sign-action="complete-field"
@@ -391,7 +391,7 @@ export function SignFieldPalette({
       {onPlace ? (
         <Button
           type="button"
-          color="blue"
+          color="info"
           icon="plus"
           disabled={disabled || problem !== null}
           title={problem ?? undefined}
