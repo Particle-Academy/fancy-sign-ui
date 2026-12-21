@@ -157,6 +157,14 @@ function isDataView(view: SignerView | null | undefined): boolean {
 const SIX_DIGITS = /^\d{6}$/;
 
 /**
+ * The declined notice is neutral. react-fancy has no neutral intent yet and
+ * Callout's default is blue, so this paints exactly what its `zinc` did, through
+ * the theme's tokens (tailwind-merge in Callout's `cn` lets these win).
+ */
+const NEUTRAL_CALLOUT =
+  "border-[color:var(--fancy-border-strong,var(--color-zinc-500))] bg-[color:var(--fancy-p-neutral-50,var(--color-zinc-50))] text-[color:var(--fancy-text,var(--color-zinc-900))] dark:border-[color:var(--fancy-p-neutral-400,var(--color-zinc-400))] dark:bg-[color:var(--fancy-p-neutral-950,var(--color-zinc-950))]/50 dark:text-[color:var(--fancy-text-dark,var(--color-zinc-100))]";
+
+/**
  * Everything standing between the signer and the Sign button. Empty means Sign
  * is enabled. Exported so a host or an observer can say WHY, not just that it
  * is disabled.
@@ -1277,7 +1285,7 @@ export function SignerCeremony({
 
       {state.step === "declined" ? (
         <div data-fancy-sign-panel="declined">
-          <Callout color="zinc">
+          <Callout className={NEUTRAL_CALLOUT}>
             You declined to sign. The sender has been told.{" "}
             <Badge size="sm" variant="soft">
               Declined

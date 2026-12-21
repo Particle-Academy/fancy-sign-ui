@@ -14,6 +14,7 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 ### Changed
 
 - **Docs:** the README and `AGENTS.md` say this package is on the Fancy MCP catalog server, which it is. No code changed; nothing to do.
+- **The declined notice follows the theme too.** It painted react-fancy's fixed `zinc` hue; it now reads `--fancy-border-strong`, `--fancy-text` / `--fancy-text-dark` and the `--fancy-p-neutral-*` primitives, each falling back to the exact colour it painted, so nothing looks different until a theme sets them. Nothing to do on upgrade.
 
 ## [0.8.0] - 2026-12-21
 

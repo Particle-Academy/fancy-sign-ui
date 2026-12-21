@@ -293,6 +293,20 @@ describe("Sign is disabled until everything is in place", () => {
   });
 });
 
+describe("the declined panel follows the theme", () => {
+  it("is neutral, token-backed, and paints none of Callout's default blue", () => {
+    render(<Harness client={fakeClient()} token="tok" initial={reviewState({ step: "declined" })} />);
+    const cls = q('[data-fancy-sign-panel="declined"] [data-react-fancy-callout]').className;
+    expect(cls).not.toMatch(/blue/);
+    expect(cls).not.toMatch(/(^|\s)(dark:)?(bg|text|border)-zinc-/);
+    // The exact colours Callout's `zinc` painted remain the fallbacks.
+    expect(cls).toContain("border-[color:var(--fancy-border-strong,var(--color-zinc-500))]");
+    expect(cls).toContain("bg-[color:var(--fancy-p-neutral-50,var(--color-zinc-50))]");
+    expect(cls).toContain("text-[color:var(--fancy-text,var(--color-zinc-900))]");
+    expect(cls).toContain("dark:text-[color:var(--fancy-text-dark,var(--color-zinc-100))]");
+  });
+});
+
 describe("decline requires a reason", () => {
   it("cannot confirm with an empty or blank reason, and sends the trimmed one", async () => {
     const client = fakeClient();
